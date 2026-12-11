@@ -1,95 +1,85 @@
-КАЛЬКУЛЯТОР C++ — КРОСПЛАТФОРМНИЙ ПРОЄКТ
+# KALKULATOR C++ — PROJEKT WIELOPLATFORMOWY
 
-Про програму
-------------
-Графічний калькулятор на C++17 та Qt 6 Widgets. Інтерфейс відкривається
-в окремому вікні; для звичайної роботи консоль не потрібна.
+## O programie
 
-Проєкт має спільний вихідний код для Windows, Linux і macOS (Intel та Apple
-Silicon). Для кожної операційної системи програму потрібно окремо зібрати.
-Файл .exe з Windows не запускається безпосередньо на macOS/Linux, а файл
-macOS .app не запускається на Windows.
+Graficzny kalkulator napisany w C++17 z wykorzystaniem Qt 6 Widgets. Interfejs uruchamia się w osobnym oknie. Do zwykłego korzystania z programu konsola nie jest potrzebna.
 
-ЩО Є В АРХІВІ
--------------
-main.cpp                 Точка входу програми.
-calculatorwindow.h       Оголошення класу вікна.
-calculatorwindow.cpp     Інтерфейс і логіка калькулятора.
-CMakeLists.txt           Кросплатформна конфігурація збирання.
-Calculator.pro           Альтернативний файл проєкту qmake.
-.github/workflows/       Автоматичне збирання Windows і Linux на GitHub.
+Projekt wykorzystuje wspólny kod źródłowy dla systemów Windows, Linux i macOS (Intel oraz Apple Silicon). Program należy osobno skompilować dla każdego systemu operacyjnego.
 
-ЯК ЗІБРАТИ НА macOS INTEL
--------------------------
-1. Встанови Xcode з App Store та відкрий його один раз.
-2. Завантаж Qt Online Installer:
+Plik `.exe` przeznaczony dla Windows nie uruchamia się bezpośrednio na macOS/Linux, a aplikacja macOS `.app` nie działa w systemie Windows.
+
+## ZAWARTOŚĆ PROJEKTU
+
+- `main.cpp` — punkt wejścia programu.
+- `calculatorwindow.h` — deklaracja klasy okna.
+- `calculatorwindow.cpp` — interfejs i logika kalkulatora.
+- `CMakeLists.txt` — wieloplatformowa konfiguracja kompilacji.
+- `Calculator.pro` — alternatywny plik projektu qmake.
+- `.github/workflows/` — automatyczna kompilacja dla Windows i Linux za pomocą GitHub Actions.
+
+## KOMPILACJA NA macOS INTEL
+
+1. Zainstaluj Xcode z App Store i uruchom go przynajmniej raz.
+2. Pobierz Qt Online Installer:
    https://www.qt.io/download-qt-installer
-3. Встанови Qt 6 для macOS Desktop (Intel / x86_64), Qt Creator і CMake.
-   Назви доступних версій та комплектів залежать від версії macOS.
-4. Відкрий Qt Creator.
-5. Вибери File → Open File or Project і відкрий CMakeLists.txt.
-6. Вибери macOS Desktop Kit та натисни Configure Project.
-7. Натисни Build, потім Run.
+3. Zainstaluj Qt 6 dla macOS Desktop (Intel / x86_64), Qt Creator oraz CMake. Dostępne wersje i zestawy narzędzi zależą od wersji macOS.
+4. Uruchom Qt Creator.
+5. Wybierz File → Open File or Project i otwórz plik `CMakeLists.txt`.
+6. Wybierz macOS Desktop Kit i kliknij Configure Project.
+7. Kliknij Build, a następnie Run.
 
-Homebrew для цього способу не потрібен.
+Homebrew nie jest potrzebny do tej metody.
 
-АВТОМАТИЧНЕ ЗБИРАННЯ WINDOWS І LINUX
-------------------------------------
-У папці .github/workflows є файл build.yml. Він налаштовує GitHub Actions:
-після завантаження проєкту в GitHub автоматично запускається збирання для
-Windows і Ubuntu Linux.
+## AUTOMATYCZNA KOMPILACJA DLA WINDOWS I LINUX
 
-Як отримати готові файли:
-1. Створи репозиторій на https://github.com/ та завантаж у нього вміст
-   цієї папки (не сам ZIP-архів).
-2. Відкрий вкладку Actions у своєму репозиторії.
-3. Дочекайся завершення завдання Build Calculator із зеленим статусом.
-4. Відкрий виконаний запуск workflow. Унизу сторінки знайдеш Artifacts:
-   - calculator-windows — папка з Calculator.exe та бібліотеками Qt;
-   - calculator-linux — виконуваний файл для Ubuntu 24.04.
-5. Завантаж потрібний Artifact та розпакуй його.
+W folderze `.github/workflows` znajduje się plik `build.yml`. Konfiguruje on GitHub Actions, które automatycznie uruchamia kompilację dla Windows i Ubuntu Linux po przesłaniu projektu do GitHub.
 
-Примітки:
-- Windows-пакет містить Qt DLL, які додає windeployqt.
-- Linux-пакет зібраний на Ubuntu 24.04. На іншому дистрибутиві можуть
-  відрізнятися системні бібліотеки або версії Qt. Якщо файл не запускається,
-  можна зібрати проєкт на цільовій системі за інструкцією нижче.
-- GitHub Actions створює артефакти, але не публікує їх автоматично на
-  окремому сайті. Їх можна завантажити зі сторінки запуску Actions.
+Jak pobrać gotowe pliki:
 
-ЗБІРКА З ВИХІДНОГО КОДУ НА WINDOWS АБО LINUX
--------------------------------------------
-Потрібні C++ компілятор, CMake та Qt 6 із компонентом Widgets.
+1. Utwórz repozytorium na https://github.com/ i prześlij do niego zawartość tego folderu (nie sam archiwum ZIP).
+2. Otwórz zakładkę Actions w swoim repozytorium.
+3. Poczekaj na zakończenie zadania Build Calculator ze statusem zielonym.
+4. Otwórz zakończone uruchomienie workflow. Na dole strony znajdziesz sekcję Artifacts:
+   - `calculator-windows` — folder zawierający `Calculator.exe` i biblioteki Qt.
+   - `calculator-linux` — plik wykonywalny dla Ubuntu 24.04.
+5. Pobierz wybrany Artifact i rozpakuj go.
 
-1. Встанови Qt 6 і Qt Creator з https://www.qt.io/download-qt-installer
-   або встанови Qt відповідним способом для своєї системи.
-2. Відкрий Qt Creator → File → Open File or Project.
-3. Вибери CMakeLists.txt.
-4. Вибери Desktop Kit своєї системи та натисни Configure Project.
-5. Натисни Build, потім Run.
+Uwagi:
 
-Можна також зібрати через CMake з командного рядка, якщо середовище Qt
-і компілятор уже налаштовані:
+- Pakiet Windows zawiera biblioteki DLL Qt dodane przez `windeployqt`.
+- Pakiet Linux został skompilowany na Ubuntu 24.04. W innych dystrybucjach mogą występować różnice w bibliotekach systemowych lub wersjach Qt. Jeśli program się nie uruchamia, można skompilować projekt bezpośrednio na docelowym systemie zgodnie z poniższą instrukcją.
+- GitHub Actions tworzy artefakty, ale nie publikuje ich automatycznie na osobnej stronie internetowej. Można je pobrać ze strony danego uruchomienia Actions.
 
-  cmake -S . -B build -DCMAKE_PREFIX_PATH="ШЛЯХ_ДО_QT"
-  cmake --build build --config Release
+## KOMPILACJA Z KODU ŹRÓDŁOWEGO W WINDOWS LUB LINUX
 
-ПЕРЕВІРКА КАЛЬКУЛЯТОРА
----------------------
+Wymagane są: kompilator C++, CMake oraz Qt 6 z komponentem Widgets.
+
+1. Zainstaluj Qt 6 i Qt Creator ze strony https://www.qt.io/download-qt-installer lub zainstaluj Qt za pomocą odpowiedniej metody dla swojego systemu.
+2. Otwórz Qt Creator → File → Open File or Project.
+3. Wybierz plik `CMakeLists.txt`.
+4. Wybierz Desktop Kit odpowiedni dla swojego systemu i kliknij Configure Project.
+5. Kliknij Build, a następnie Run.
+
+Projekt można również skompilować za pomocą CMake w terminalu, jeśli środowisko Qt i kompilator są już skonfigurowane:
+
+```bash
+cmake -S . -B build -DCMAKE_PREFIX_PATH="SCIEZKA_DO_QT"
+cmake --build build --config Release
+```
+
+## TESTOWANIE KALKULATORA
+
 - 12 + 8 = 20
 - 100 ÷ 4 = 25
 - 15 × 3 = 45
 - 50 % = 0.5
 - 7 ± = -7
-- 10 ÷ 0 — повідомлення про помилку
-- AC — очищення
-- ⌫ — видалення останнього символу
+- 10 ÷ 0 — komunikat o błędzie
+- AC — czyszczenie
+- ⌫ — usunięcie ostatniego znaku
 
-ФУНКЦІЇ
--------
-Додавання, віднімання, множення, ділення, відсоток, зміна знака,
-десяткові числа, очищення, видалення останнього символу, обробка
-ділення на нуль та переповнення.
+## FUNKCJE
 
-Важливо: цей архів містить вихідний код і конфігурацію автоматичного
-збирання. Готові Windows/Linux пакети з'являться після запуску GitHub Actions.
+Dodawanie, odejmowanie, mnożenie, dzielenie, procenty, zmiana znaku liczby, liczby dziesiętne, czyszczenie, usuwanie ostatniego znaku, obsługa dzielenia przez zero oraz przepełnienia.
+
+**Ważne:** To repozytorium zawiera kod źródłowy i konfigurację automatycznej kompilacji. Gotowe pakiety dla Windows i Linux pojawią się po uruchomieniu GitHub Actions.
