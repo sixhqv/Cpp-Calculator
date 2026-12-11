@@ -48,14 +48,14 @@ jobs:
           New-Item -ItemType Directory -Force -Path package | Out-Null
           Copy-Item build/bin/Calculator.exe package/
           windeployqt --release --no-translations package/Calculator.exe
-          Copy-Item README_UA.txt package/
+          Copy-Item README_PL.txt package/
 
       - name: Prepare Linux executable
         if: runner.os == 'Linux'
         run: |
           mkdir -p package
           cp build/bin/Calculator package/
-          cp README_UA.txt package/
+          cp README_PL.txt package/
           cat > package/README_LINUX.txt <<'TXT'
           Linux build of Calculator.
           This executable was compiled on Ubuntu 24.04 and may require Qt 6 Widgets
