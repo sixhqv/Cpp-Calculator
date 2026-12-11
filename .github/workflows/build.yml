@@ -18,7 +18,7 @@ jobs:
             qt_arch: win64_msvc2022_64
             artifact_name: calculator-windows
           - os: ubuntu-24.04
-            qt_arch: gcc_64
+            qt_arch: linux_gcc_64
             artifact_name: calculator-linux
 
     steps:
